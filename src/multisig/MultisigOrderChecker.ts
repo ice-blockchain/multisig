@@ -149,7 +149,7 @@ export const checkMultisigOrder = async (
             const parsed = JettonMinter.parseMintMessage(slice);
             assert(parsed.internalMessage.forwardPayload.remainingBits === 0 && parsed.internalMessage.forwardPayload.remainingRefs === 0, 'Mint forward payload not supported');
             const toAddress = await formatAddressAndUrl(parsed.toAddress, isTestnet)
-            return `Mint ${parsed.internalMessage.jettonAmount} jettons (in units) to ${toAddress}; ${fromNano(parsed.tonAmount)} TON for gas`;
+            return `Mint ${parsed.internalMessage.jettonAmount} jettons (in units) to ${toAddress}; ${fromNano(parsed.tonAmount)} ION for gas`;
         } catch (e) {
         }
 
@@ -209,7 +209,7 @@ export const checkMultisigOrder = async (
             const parsed = JettonMinter.parseCallTo(slice, JettonMinter.parseSetStatus);
             const userAddress = await formatAddressAndUrl(parsed.toAddress, isTestnet)
             const lockType = intToLockType(parsed.action.newStatus);
-            return `Lock jetton wallet of user ${userAddress}. Set status "${lockType}" - "${lockTypeToDescription(lockType)}"; ${fromNano(parsed.tonAmount)} TON for gas`;
+            return `Lock jetton wallet of user ${userAddress}. Set status "${lockType}" - "${lockTypeToDescription(lockType)}"; ${fromNano(parsed.tonAmount)} ION for gas`;
         } catch (e) {
         }
 
@@ -220,7 +220,7 @@ export const checkMultisigOrder = async (
             assert(parsed.action.forwardPayload.remainingBits === 0 && parsed.action.forwardPayload.remainingRefs === 0, 'Force transfer forward payload not supported');
             const fromAddress = await formatAddressAndUrl(parsed.toAddress, isTestnet)
             const toAddress = await formatAddressAndUrl(parsed.action.toAddress, isTestnet)
-            return `Force transfer ${parsed.action.jettonAmount} jettons (in units) from user ${fromAddress} to ${toAddress}; ${fromNano(parsed.tonAmount)} TON for gas`;
+            return `Force transfer ${parsed.action.jettonAmount} jettons (in units) from user ${fromAddress} to ${toAddress}; ${fromNano(parsed.tonAmount)} ION for gas`;
         } catch (e) {
         }
 
@@ -229,7 +229,7 @@ export const checkMultisigOrder = async (
             const parsed = JettonMinter.parseCallTo(slice, JettonMinter.parseBurn);
             if (parsed.action.customPayload) throw new Error('Burn custom payload not supported');
             const userAddress = await formatAddressAndUrl(parsed.toAddress, isTestnet)
-            return `Force burn ${parsed.action.jettonAmount} jettons (in units) from user ${userAddress}; ${fromNano(parsed.tonAmount)} TON for gas`;
+            return `Force burn ${parsed.action.jettonAmount} jettons (in units) from user ${userAddress}; ${fromNano(parsed.tonAmount)} ION for gas`;
         } catch (e) {
         }
 
@@ -240,7 +240,7 @@ export const checkMultisigOrder = async (
             if (op === SINGLE_NOMINATOR_POOL_OP_WITHDRAW) {
                 const queryId = slice.loadUint(64);
                 const coins = slice.loadCoins();
-                return `Withdraw ${fromNano(coins)} TON from single-nominator pool.`;
+                return `Withdraw ${fromNano(coins)} ION from single-nominator pool.`;
             }
         } catch (e) {
         }
@@ -276,7 +276,7 @@ export const checkMultisigOrder = async (
 
                 let actionString = 'Then send from vesting '
                 const destAddress = await formatAddressAndUrl(messageRelaxedInfo.dest, isTestnet);
-                actionString += `${fromNano(messageRelaxedInfo.value.coins)} TON to ${destAddress}`
+                actionString += `${fromNano(messageRelaxedInfo.value.coins)} ION to ${destAddress}`
 
                 if (messageBody.remainingBits === 0 && messageBody.remainingRefs === 0) {
                     // no payload
@@ -346,7 +346,7 @@ export const checkMultisigOrder = async (
             }
 
             const destAddress = await formatAddressAndUrl(info.dest, isTestnet);
-            actionString += `<div>Send ${allBalance ? 'ALL BALANCE' : fromNano(info.value.coins)} TON to ${destAddress}</div>`
+            actionString += `<div>Send ${allBalance ? 'ALL BALANCE' : fromNano(info.value.coins)} ION to ${destAddress}</div>`
             actionString += `<div>${await parseActionBody(messageRelaxed.body)}</div>`
             if (sendMode) {
                 actionString += `<div>Send mode: ${sendModeString.join(', ')}.</div>`

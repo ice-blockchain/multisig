@@ -1,4 +1,4 @@
-# TON Multisig UI
+# ION Multisig UI
 
 ```
 npm run serve

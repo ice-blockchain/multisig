@@ -1,5 +1,5 @@
 import {Address, beginCell, Cell, fromNano, SendMode, storeMessageRelaxed, toNano} from "@ton/core";
-import {THEME, TonConnectUI} from '@tonconnect/ui'
+import {THEME, TonConnectUI} from '@ion-gateway/ui'
 import {
     AddressInfo,
     addressToString,
@@ -41,7 +41,7 @@ const YOU_BADGE: string = ` <div class="badge">It's you</div>`
 
 const clearUrlState = (): void => {
     if (window.history.state !== '') {
-        window.history.pushState('', 'TON Multisig', '#');
+        window.history.pushState('', 'ION Multisig', '#');
     }
 }
 
@@ -51,7 +51,7 @@ const pushUrlState = (multisigAddress: string, orderId?: bigint): void => {
         url += '/' + orderId;
     }
     if (window.history.state !== url) {
-        window.history.pushState(url, 'TON Multisig - ' + url, '#' + url);
+        window.history.pushState(url, 'ION Multisig - ' + url, '#' + url);
     }
 }
 
@@ -213,7 +213,7 @@ const renderCurrentMultisigInfo = (): void => {
 
     // Render Multisig Info
 
-    $('#multisig_tonBalance').innerText = fromNano(tonBalance) + ' TON';
+    $('#multisig_tonBalance').innerText = fromNano(tonBalance) + ' ION';
 
     $('#multisig_threshold').innerText = threshold + '/' + signers.length;
 
@@ -263,7 +263,7 @@ const renderCurrentMultisigInfo = (): void => {
         if (lastOrder.errorMessage) {
             if (lastOrder.errorMessage.startsWith('Contract not active')) return ``;
             if (lastOrder.errorMessage.startsWith('Failed')) {
-                return `<div class="multisig_lastOrder" order-id="${lastOrder.order.id}" order-address="${addressToString(lastOrder.order.address)}"><span class="orderListItem_title">Failed Order #${lastOrder.order.id}</span> — Execution error — <a href="https://tonscan.org/tx/${base64toHex(lastOrder.transactionHash)}" target="_blank">Tx Link</a></div>`;
+                return `<div class="multisig_lastOrder" order-id="${lastOrder.order.id}" order-address="${addressToString(lastOrder.order.address)}"><span class="orderListItem_title">Failed Order #${lastOrder.order.id}</span> — Execution error — <a href="https://explorer.ice.io/tx/${base64toHex(lastOrder.transactionHash)}" target="_blank">Tx Link</a></div>`;
             }
             return `<div class="multisig_lastOrder" order-id="${lastOrder.order.id}" order-address="${addressToString(lastOrder.order.address)}"><span class="orderListItem_title">Invalid Order #${lastOrder.order.id}</span> — ${lastOrder.errorMessage}</div>`;
         } else {
@@ -286,7 +286,7 @@ const renderCurrentMultisigInfo = (): void => {
             }
 
             if (lastOrder.type === 'executed') {
-                text += ` — <a href="https://tonscan.org/tx/${base64toHex(lastOrder.transactionHash)}" target="_blank">Tx Link</a>`;
+                text += ` — <a href="https://explorer.ice.io/tx/${base64toHex(lastOrder.transactionHash)}" target="_blank">Tx Link</a>`;
             }
 
             return `<div class="multisig_lastOrder" order-id="${lastOrder.order.id}" order-address="${addressToString(lastOrder.order.address)}">${text}</div>`;
@@ -427,13 +427,13 @@ const renderCurrentOrderInfo = (): void => {
 
     const isExpired = (new Date()).getTime() > expiresAt.getTime();
 
-    $('#order_tonBalance').innerText = fromNano(tonBalance) + ' TON';
+    $('#order_tonBalance').innerText = fromNano(tonBalance) + ' ION';
 
     let executedTxLink = '';
     if (isExecuted) {
         const lastOrder = currentMultisigInfo.lastOrders.find(lo => lo.order.id === currentOrderInfo.orderId);
         if (lastOrder) {
-            executedTxLink += ` — <a href="https://tonscan.org/tx/${base64toHex(lastOrder.transactionHash)}" target="_blank">Tx Link</a>`;
+            executedTxLink += ` — <a href="https://explorer.ice.io/tx/${base64toHex(lastOrder.transactionHash)}" target="_blank">Tx Link</a>`;
         }
     }
 
@@ -607,7 +607,7 @@ $('#order_approveButton').addEventListener('click', async () => {
 
 // NEW ORDER
 
-type FieldType = 'TON' | 'Jetton' | 'Address' | 'URL' | 'Status' | 'String' | 'BOC';
+type FieldType = 'ION' | 'Jetton' | 'Address' | 'URL' | 'Status' | 'String' | 'BOC';
 
 interface ValidatedValue {
     value?: any;
@@ -662,7 +662,7 @@ const validateValue = (fieldName: string, value: string, fieldType: FieldType): 
                 error: undefined
             };
 
-        case 'TON':
+        case 'ION':
             return parseAmount(value, 9);
 
         case 'Jetton':
@@ -718,9 +718,9 @@ interface OrderType {
     makeMessage: (values: { [key: string]: any }) => Promise<MakeMessageResult>;
 }
 
-const AMOUNT_TO_SEND = toNano('0.2'); // 0.2 TON
-const DEFAULT_AMOUNT = toNano('0.1'); // 0.1 TON
-const DEFAULT_INTERNAL_AMOUNT = toNano('0.05'); // 0.05 TON
+const AMOUNT_TO_SEND = toNano('0.2'); // 0.2 ION
+const DEFAULT_AMOUNT = toNano('0.1'); // 0.1 ION
+const DEFAULT_INTERNAL_AMOUNT = toNano('0.05'); // 0.05 ION
 
 const checkJettonMinterAdmin = async (values: { [key: string]: any }): Promise<ValidatedValue> => {
     try {
@@ -773,11 +773,11 @@ const checkExistingOrderId = async (orderId: bigint): Promise<ValidatedValue> =>
 
 const orderTypes: OrderType[] = [
     {
-        name: 'Transfer TON',
+        name: 'Transfer ION',
         fields: {
             amount: {
-                name: 'TON Amount',
-                type: 'TON'
+                name: 'ION Amount',
+                type: 'ION'
             },
             toAddress: {
                 name: 'Destination Address',
@@ -911,8 +911,8 @@ const orderTypes: OrderType[] = [
                 type: 'Address'
             },
             amount: {
-                name: 'TON Amount',
-                type: 'TON'
+                name: 'ION Amount',
+                type: 'ION'
             },
         },
         makeMessage: async (values): Promise<MakeMessageResult> => {
@@ -1033,16 +1033,16 @@ const orderTypes: OrderType[] = [
         name: 'Single nominator pool: Withdraw',
         fields: {
             amount: {
-                name: 'TON Amount for gas',
-                type: 'TON'
+                name: 'ION Amount for gas',
+                type: 'ION'
             },
             toAddress: {
                 name: 'Pool Address',
                 type: 'Address'
             },
             withdrawAmount: {
-                name: 'Withdraw TON amount',
-                type: 'TON'
+                name: 'Withdraw ION amount',
+                type: 'ION'
             },
         },
         makeMessage: async (values) => {
@@ -1064,8 +1064,8 @@ const orderTypes: OrderType[] = [
         name: 'Single nominator pool: Change Validator Address',
         fields: {
             amount: {
-                name: 'TON Amount for gas',
-                type: 'TON'
+                name: 'ION Amount for gas',
+                type: 'ION'
             },
             toAddress: {
                 name: 'Pool Address',
@@ -1094,7 +1094,7 @@ const orderTypes: OrderType[] = [
     },
 
     {
-        name: 'Vesting: Send From Vesting (0.1 TON for gas)',
+        name: 'Vesting: Send From Vesting (0.1 ION for gas)',
         fields: {
             vestingAddress: {
                 name: 'Vesting Address',
@@ -1105,8 +1105,8 @@ const orderTypes: OrderType[] = [
                 type: 'Address'
             },
             amount: {
-                name: 'TON Amount',
-                type: 'TON'
+                name: 'ION Amount',
+                type: 'ION'
             },
             comment: { // todo: Add support for base64/hex/boc payload
                 name: 'Optional comment',
@@ -1146,7 +1146,7 @@ const orderTypes: OrderType[] = [
 
             return {
                 toAddress: values.vestingAddress,
-                tonAmount: toNano('0.1'), // 0.1 TON for gas
+                tonAmount: toNano('0.1'), // 0.1 ION for gas
                 body: body
             };
         }
@@ -1159,8 +1159,8 @@ const orderTypes: OrderType[] = [
                 type: 'BOC'
             },
             amount: {
-                name: 'TON Amount',
-                type: 'TON'
+                name: 'ION Amount',
+                type: 'ION'
             },
             toAddress: {
                 name: 'Destination Address',
@@ -1765,7 +1765,7 @@ $('#newMultisig_createButton').addEventListener('click', async () => {
         }, MULTISIG_CODE);
 
         const newMultisigAddress = newMultisig.address;
-        const amount = toNano('1').toString() // 1 TON
+        const amount = toNano('1').toString() // 1 ION
 
         const stateInitCell = beginCell();
         storeStateInit({
