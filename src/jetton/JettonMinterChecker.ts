@@ -88,7 +88,7 @@ export const checkJettonMinter = async (
 
     // Account State and Data
 
-    const result = await sendToIndex('account', {address: addressToString(jettonMinterAddress)}, isTestnet);
+    const result = await sendToIndex('account', {address: addressToString(jettonMinterAddress), use_v2: true}, isTestnet);
     assert(result.status === 'active', "Contract not active");
 
     const tonBalance = result.balance;

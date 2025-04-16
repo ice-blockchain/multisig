@@ -759,7 +759,7 @@ const checkJettonMinterNextAdmin = async (values: { [key: string]: any }): Promi
 const checkExistingOrderId = async (orderId: bigint): Promise<ValidatedValue> => {
     try {
         const orderAddress = await currentMultisigInfo.multisigContract.getOrderAddress(currentMultisigInfo.provider, orderId);
-        const result = await sendToIndex('account', {address: orderAddress.toRawString()}, IS_TESTNET);
+        const result = await sendToIndex('account', {address: orderAddress.toRawString(), use_v2: true}, IS_TESTNET);
         if (result.status === 'uninit') {
             return {value: true};
         } else {
