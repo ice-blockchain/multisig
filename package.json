@@ -14,8 +14,8 @@
     "@ton/crypto": "3.2.0",
     "@ion-gateway/protocol": "^2.2.7",
     "@ion-gateway/sdk": "^3.1.1-beta.0",
-    "@ion-gateway/ui": "^2.1.1-beta.1",
-    "@ion-gateway/ui-react": "^2.1.1-beta.1"
+    "@ion-gateway/ui": "^2.1.1-beta.3",
+    "@ion-gateway/ui-react": "^2.1.1-beta.3"
   },
   "devDependencies": {
     "@webpack-cli/generators": "^3.0.7",
