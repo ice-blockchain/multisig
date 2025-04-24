@@ -352,7 +352,9 @@ export const checkMultisig = async (
 
             const getFailedOrder = async (lastOrder: LastOrder) => {
                 if (lastOrder.type === 'executed') {
-                    const result = await sendToTonApi('traces/' + base64toHex(lastOrder.transactionHash), {}, isTestnet);
+                    const result = await sendToIndex('traces', {
+                        tx_hash: lastOrder.transactionHash
+                    }, isTestnet);
                     if (findFailTx(result)) {
                         lastOrder.errorMessage = 'Failed';
                     }
